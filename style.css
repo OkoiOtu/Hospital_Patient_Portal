@@ -1,0 +1,378 @@
+/* ---------------------------
+   Patient Portal — style.css
+   Light | Clean | Soft Blue accents
+   --------------------------- */
+
+/* Google font loaded in HTML head */
+:root{
+  --blue: #2d8cff;
+  --light-blue: #e9f3ff;
+  --coral: #ff6b6b;
+  --green: #19a974;
+  --yellow: #ffb74d;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --muted: #6f7780;
+  --text: #0f1720;
+  --radius: 12px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%;width:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  /* overflow:hidden; */
+}
+
+/* App layout */
+#menu-toggle{display:none}
+
+/* Sidebar */
+.sidebar{
+  width:270px;
+  background:var(--blue);
+  color:#fff;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:28px 18px;
+  gap:8px;
+  border-radius:0 12px 12px 0;
+  box-shadow: 6px 12px 40px rgba(20,40,80,0.06);
+  z-index:1200;
+}
+.sidebar-top{display:flex;flex-direction:column;align-items:center;gap:10px}
+.profile-oval{width:88px;height:88px;border-radius:50%;overflow:hidden;border:5px solid rgba(255,255,255,0.12);background:#fff}
+.profile-oval img{width:100%;height:100%;object-fit:cover}
+.profile-info h3{margin:0;font-size:1.05rem; font-weight:600}
+.profile-id{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.92)}
+.profile-id span{font-weight:600}
+
+/* Nav */
+.nav{width:100%;margin-top:4px;display:flex;flex-direction:column;gap:6px}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+}
+.nav-item .fa-solid{width:22px;text-align:center}
+.nav-item:hover{background:rgba(255,255,255,0.08)}
+.nav-item.active{background:rgba(255,255,255,0.12)}
+.logout{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:#fff;
+  padding:10px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.06);
+  margin-top:12px;
+}
+
+/* Overlay for mobile */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.28);
+  opacity:0;visibility:hidden;transition:opacity .25s ease;z-index:1100;cursor:pointer;
+}
+/* show overlay when menu checked — selector relies on html order: #menu-toggle + .sidebar + .overlay */
+#menu-toggle:checked + .sidebar + .overlay{opacity:1;visibility:visible}
+
+/* Mobile header (hidden on desktop) */
+.mobile-header{
+  display:none;
+  width:100%;
+  background:var(--blue);
+  color:#fff;
+  position:fixed;top:0;left:0;z-index:1250;
+  padding:10px 16px;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(20,40,80,0.08);
+}
+.mobile-header .brand{font-weight:700}
+.hamburger{font-size:18px;color:#fff;cursor:pointer}
+.mobile-actions{display:flex;align-items:center;gap:10px}
+.mini-avatar{width:36px;height:36px;border-radius:8px;object-fit:cover;border:2px solid rgba(255,255,255,0.12)}
+
+/* Dashboard card (main content) */
+.dashboard-card{
+  margin-left:270px;
+  padding:28px 48px;
+  min-height:100vh;
+  transition:all .25s ease;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+/* Scrollbar (desktop) */
+.dashboard-card::-webkit-scrollbar{width:10px}
+.dashboard-card::-webkit-scrollbar-track{background:transparent}
+.dashboard-card::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),#176cd7);border-radius:8px}
+.dashboard-card::-webkit-scrollbar-thumb:hover{filter:brightness(.92)}
+
+/* Header inside dashboard */
+.card-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
+.card-header h1{margin:0;font-size:1.4rem}
+.muted{color:var(--muted);font-size:14px}
+.search-row{display:flex;gap:8px;align-items:center}
+.search{padding:10px 12px;border-radius:999px;border:1px solid #e7eefb;outline:none;width:420px;background:#fff}
+.search-btn{background:var(--blue);border:none;color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer}
+.header-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{background:#fff;border:1px solid #eef4ff;padding:8px;border-radius:8px;cursor:pointer}
+
+/* Quick stats */
+.quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.stat-card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(20,40,80,0.04)}
+.stat-icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:18px}
+.bg-blue{background:var(--blue)}
+.bg-green{background:var(--green)}
+.bg-yellow{background:var(--yellow);color:#4a2b00}
+.bg-soft{background:var(--light-blue);color:var(--blue)}
+.stat-info h4{margin:0;font-size:13px}
+.stat-info .big{font-size:20px;margin:4px 0;color:var(--text)}
+
+/* Card body layout */
+.card-body{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+
+/* Panels */
+.panel{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(30,50,90,0.03);border:1px solid #eef5ff;margin-bottom:14px}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel-header h3{margin:0}
+.see-all{color:var(--blue);text-decoration:none;font-weight:600}
+
+/* Appointments table */
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table thead th{text-align:left;padding:12px 10px;color:var(--muted);font-weight:600;font-size:13px}
+.table tbody td{padding:12px 10px;border-top:1px solid #f3f6fb;vertical-align:middle}
+.with-avatar{display:flex;gap:12px;align-items:center}
+.with-avatar img{width:54px;height:54px;border-radius:8px;object-fit:cover}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.badge.upcoming{background:linear-gradient(90deg,#e6f2ff,#cfe9ff);color:var(--blue)}
+.badge.done{background:linear-gradient(90deg,#e9ffef,#d8ffef);color:var(--green)}
+
+/* Doctor's note */
+.doc-note{font-size:14px;line-height:1.5;color:var(--text)}
+
+/* Right column mini cards */
+.right-col{display:flex;flex-direction:column;gap:12px}
+.mini-card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(20,40,80,0.04);border:1px solid #eef5ff}
+.mini-card h4{margin:0 0 8px 0}
+.mini-card .big{font-size:16px}
+
+/* Prescriptions & labs lists */
+.prescriptions{list-style:none;padding:0;margin:0}
+.prescriptions li{padding:8px 0;border-bottom:1px dashed #eef6ff;font-size:14px}
+.lab-list{list-style:none;padding:0;margin:0;font-size:14px}
+.lab-list li{padding:8px 0;border-bottom:1px dashed #f4f8ff}
+
+/* Support card */
+.support .btn-primary{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--blue);color:white;text-decoration:none;margin-top:8px;font-weight:600}
+
+/* Footer */
+.footer{padding:18px 48px;color:var(--muted);font-size:13px;margin-top:18px}
+
+/* Hover & transitions */
+a,button{transition:all .18s ease}
+.nav-item, .panel, .mini-card, .stat-card{transition:transform .18s ease, box-shadow .18s ease}
+.nav-item:hover{transform:translateX(6px)}
+.panel:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(30,50,90,0.06)}
+
+/* Responsive rules */
+/* 1) Keep sidebar visible down to 700px (desktop/tablet). At <=700px switch to overlay mode with hamburger. */
+
+/* <=1000px: tablet adjustments */
+@media (max-width:1000px){
+  .dashboard-card{padding:20px 28px;margin-left:270px;min-height:100vh}
+  .quick-stats{grid-template-columns:repeat(2,1fr)}
+  .search{min-width:180px;width:320px}
+  body{overflow:hidden}
+}
+
+/* <=800px: narrow tablets / large phones */
+@media (max-width:800px){
+  .dashboard-card{padding:18px 20px;margin-left:270px}
+  .quick-stats{grid-template-columns:repeat(2,1fr)}
+  .card-body{grid-template-columns:1fr}
+  .search{width:100%;min-width:0}
+}
+
+/* <=700px: mobile overlay sidebar + header */
+@media (max-width:700px){
+  body{overflow:hidden}
+  .mobile-header{display:flex}
+  .sidebar{
+    transform:translateX(-110%);
+    transition:transform .34s cubic-bezier(.2,.9,.3,1);
+    position:fixed;left:0;top:0;height:100vh;
+  }
+
+  /* reveal sidebar when checkbox checked */
+  #menu-toggle:checked + .sidebar{transform:translateX(0)}
+  #menu-toggle:checked + .sidebar + .overlay{opacity:1;visibility:visible}
+
+  .dashboard-card{
+    margin-left:0;
+    padding:14px 16px;
+    margin-top:64px;
+    height:calc(100vh - 64px);
+    overflow-y:auto;
+  }
+
+  .quick-stats{grid-template-columns:repeat(2,1fr)}
+  .search{width:100%}
+  .nav-item span{display:inline-block}
+}
+
+/* <=450px: small phones */
+@media (max-width:450px){
+  .quick-stats{grid-template-columns:1fr;gap:12px}
+  .profile-oval{width:72px;height:72px}
+  .profile-info h3{font-size:1rem}
+  .card-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .mobile-actions .mini-avatar{width:32px;height:32px}
+  .dashboard-card{padding:12px}
+}
+
+/* <=400px: tiny devices */
+@media (max-width:400px){
+  .nav-item span{display:none}
+  .search{padding:8px 10px}
+  .profile-id{display:none}
+  .stat-card .stat-info .big{font-size:18px}
+}
+
+/* ---------------------
+   Additional UI utilities + content sections
+   --------------------- */
+
+.content-section { display: none; }
+.active-section { display: block; animation: fadeIn .22s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Forms + small UI bits */
+.panel-form { display:flex; flex-direction:column; gap:10px; max-width:520px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"], select, textarea {
+  padding:10px; border-radius:8px; border:1px solid #e6eef8; background:#fff; font-family:inherit;
+}
+.btn-primary { background:var(--blue); color:#fff; padding:10px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+.btn-primary:hover{ background:#1a6fe0; }
+.btn-secondary { background:#f4f6fb; border:1px solid #e8eefb; padding:10px 12px; border-radius:8px; cursor:pointer; }
+.list-plain { list-style:none; padding:0; margin:0; }
+.list-plain li { padding:8px 0; border-bottom:1px dashed #eef6ff; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.doctor-list { list-style:none; padding:0; margin:0; }
+.doctor-list li { padding:10px 0; border-bottom:1px solid #f2f6fb; display:flex; align-items:center; gap:12px; }
+.chat-box { border:1px solid #e2e8f0; border-radius:10px; padding:10px; height:260px; overflow-y:auto; background:#fff; display:flex; flex-direction:column; gap:8px; }
+.chat-message { max-width:78%; padding:8px 10px; border-radius:8px; font-size:14px; line-height:1.3; }
+.chat-message.user { align-self:flex-end; background:var(--light-blue); color:var(--text); }
+.chat-message.system { align-self:flex-start; background:#f2f4f7; color:var(--text); }
+
+/* small buttons inside lists */
+.small-btn { padding:6px 8px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+.small-btn.ghost { background:#f7f9fc; border:1px solid #e8eefb; color:var(--text); }
+.small-btn.danger { background:var(--coral); color:white; }
+
+/* small responsive tweaks for 600px and 300px specifically */
+@media (max-width:600px){
+  .dashboard-card{padding:12px}
+  .panel-form { max-width:100%; }
+  .chat-box { height:200px; }
+}
+@media (max-width:320px){
+  .search{display:none}
+  .panel{padding:12px}
+  .mini-avatar{display:none}
+}
+
+/* Doctor Profile Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 2000;
+}
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 2100;
+}
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+}
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #666;
+}
+.doctor-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  margin: 10px auto;
+}
+.modal-body p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}

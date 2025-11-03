@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patient Portal — Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar toggle checkbox for mobile -->
+  <input type="checkbox" id="menu-toggle" />
+
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-top">
+      <div class="profile-oval" aria-hidden="true">
+        <img id="profile-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Patient avatar">
+      </div>
+      <div class="profile-info">
+        <h3 id="profile-name">Amaka Okoye</h3>
+        <p class="profile-id">Patient ID: <span id="profile-id">PT-984513</span></p>
+      </div>
+
+      <nav class="nav" aria-label="Sidebar">
+        <a class="nav-item active" href="#" data-section="dashboard"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></a>
+        <a class="nav-item" href="#" data-section="appointments"><i class="fa-solid fa-calendar-days"></i><span>Appointments</span></a>
+        <a class="nav-item" href="#" data-section="prescriptions"><i class="fa-solid fa-pills"></i><span>Prescriptions</span></a>
+        <a class="nav-item" href="#" data-section="lab-results"><i class="fa-solid fa-vials"></i><span>Lab Results</span></a>
+        <a class="nav-item" href="#" data-section="messages"><i class="fa-solid fa-envelope"></i><span>Messages</span></a>
+        <a class="nav-item" href="#" data-section="doctors"><i class="fa-solid fa-user-doctor"></i><span>Doctors</span></a>
+        <a class="nav-item" href="#" data-section="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <a class="logout" href="#" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+  </aside>
+
+  <!-- Overlay (click to close sidebar on mobile) -->
+  <label for="menu-toggle" class="overlay" aria-hidden="true"></label>
+
+  <!-- Top header (visible on mobile) -->
+  <header class="mobile-header" role="banner">
+    <label for="menu-toggle" class="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
+    <div class="brand">Clinic<span> Portal</span></div>
+    <div class="mobile-actions">
+      <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+      <img class="mini-avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="mini avatar">
+    </div>
+  </header>
+
+  <!-- Main app wrapper -->
+  <main class="dashboard-card" role="main">
+    <!-- We'll keep the top header area from your original dashboard -->
+    <div class="card-header" id="top-header">
+      <div>
+        <h1 id="welcome-title">Welcome back, Amaka 👋</h1>
+        <p class="muted">Your next appointment: <strong id="next-appointment">Thu, Nov 6 • 10:30 AM</strong></p>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-row" role="search">
+          <input class="search" id="global-search" placeholder="Search records, prescriptions, doctors..." aria-label="Search">
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-icons">
+          <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <button class="icon-btn" aria-label="Messages" data-section="messages"><i class="fa-regular fa-envelope"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <section class="quick-stats" id="quick-stats">
+      <div class="stat-card">
+        <div class="stat-icon bg-blue"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="stat-info">
+          <h4>Upcoming</h4>
+          <p class="big" id="stat-upcoming">1 <span class="muted">appointment</span></p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-green"><i class="fa-solid fa-pills"></i></div>
+        <div class="stat-info">
+          <h4>Active</h4>
+          <p class="big" id="stat-active">3 <span class="muted">medications</span></p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-yellow"><i class="fa-solid fa-vial"></i></div>
+        <div class="stat-info">
+          <h4>Pending</h4>
+          <p class="big" id="stat-pending">2 <span class="muted">lab results</span></p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon bg-soft"><i class="fa-solid fa-file-medical"></i></div>
+        <div class="stat-info">
+          <h4>Records</h4>
+          <p class="big">12 <span class="muted">documents</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTIONS (only one visible at a time) -->
+    <section class="card-body">
+      <div class="col main-col">
+        <!-- Dashboard section -->
+        <div id="dashboard" class="panel content-section active-section">
+          <div class="panel-header">
+            <h3>Recent & Upcoming Appointments</h3>
+            <a class="see-all" href="#" data-section="appointments">See all</a>
+          </div>
+          <table class="table" id="upcoming-table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="upcoming-body">
+              <!-- Rows rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="appointments" class="panel content-section">
+          <div class="panel-header">
+            <h3>Book Appointment</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <form id="appointment-form" class="panel-form" novalidate>
+            <label for="doctorName">Doctor</label>
+            <input type="text" id="doctorName" placeholder="Doctor's name (e.g. Dr. Ifeoma Chukwu)" required>
+
+            <label for="department">Department</label>
+            <select id="department" required>
+              <option value="">Select department</option>
+              <option>Cardiology</option>
+              <option>General Practice</option>
+              <option>Endocrinology</option>
+              <option>Dermatology</option>
+            </select>
+
+            <label for="appointmentDate">Date</label>
+            <input type="date" id="appointmentDate" required>
+
+            <label for="appointmentTime">Time</label>
+            <input type="time" id="appointmentTime" required>
+
+            <div style="display:flex;gap:10px;">
+              <button type="submit" class="btn-primary">Book Appointment</button>
+              <button type="button" id="clear-appt" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+
+          <hr style="margin:14px 0">
+
+          <h4>Upcoming Appointments</h4>
+          <ul id="appointments-list" class="list-plain"></ul>
+        </div>
+
+        <div id="prescriptions" class="panel content-section">
+          <div class="panel-header">
+            <h3>Prescriptions</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <ul id="prescription-list" class="list-plain">
+            <!-- JS will populate -->
+          </ul>
+
+          <div style="margin-top:12px">
+            <button id="request-refill" class="btn-primary">Request Refill</button>
+          </div>
+        </div>
+
+        <div id="lab-results" class="panel content-section">
+          <div class="panel-header">
+            <h3>Lab Results</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <ul id="lab-list" class="list-plain">
+            <!-- JS populate -->
+          </ul>
+        </div>
+
+        <div id="messages" class="panel content-section">
+          <div class="panel-header">
+            <h3>Messages</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <div class="chat-box" id="chat-box" role="log" aria-live="polite"></div>
+
+          <form id="message-form" class="panel-form" aria-label="Send message">
+            <input type="text" id="message-input" placeholder="Type your message..." required autocomplete="off">
+            <div style="display:flex;gap:10px;margin-top:6px">
+              <button type="submit" class="btn-primary">Send</button>
+              <button type="button" id="clear-chat" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="doctors" class="panel content-section">
+          <div class="panel-header">
+            <h3>Doctors</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <ul id="doctor-list" class="doctor-list">
+            <!-- JS populate -->
+          </ul>
+        </div>
+
+        <div id="settings" class="panel content-section">
+          <div class="panel-header">
+            <h3>Settings</h3>
+            <a class="see-all" href="#" data-section="dashboard">Back</a>
+          </div>
+
+          <form id="settings-form" class="panel-form">
+            <label>Full Name</label>
+            <input type="text" id="settings-name" value="Amaka Okoye" required>
+
+            <label>Email</label>
+            <input type="email" id="settings-email" value="amaka@example.com" required>
+
+            <label>Phone</label>
+            <input type="tel" id="settings-phone" value="+2347000000000">
+
+            <button class="btn-primary" type="submit">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <aside class="col right-col">
+        <div class="mini-card">
+          <h4>Next Visit</h4>
+          <p class="muted" id="next-visit-date">Thu, Nov 6 • 10:30 AM</p>
+          <p class="big" id="next-visit-desc">Cardiology — Dr. Ifeoma</p>
+        </div>
+
+        <div class="mini-card">
+          <h4>Active Prescriptions</h4>
+          <ul class="prescriptions" id="mini-prescriptions">
+            <!-- JS -->
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>Recent Lab Results</h4>
+          <ul class="lab-list" id="mini-labs">
+            <!-- JS -->
+          </ul>
+        </div>
+
+        <div class="mini-card support">
+          <h4>Need Help?</h4>
+          <p class="muted">For urgent assistance call: <strong>+234 700 000 0000</strong></p>
+          <a class="btn-primary" href="mailto:help@clinic.example">Message Care Team</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
